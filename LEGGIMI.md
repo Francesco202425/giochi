@@ -8,7 +8,7 @@ Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
 - **Volume:** al primo tocco si attivano suoni e voce, quindi va controllato che il volume del tablet sia acceso.
 
 ## I giochi
-| Gioco | Cosa fa il bambino | Cosa si regola |
+| Gioco | Cosa fa Dario | Cosa si regola |
 |---|---|---|
 | 💡 Luci | Si accendono e si spengono 1-3 celle; lui tocca quelle che erano accese | Griglia da 2x2 a 4x4, numero di luci, tempo di accensione, attesa prima di rispondere |
 | Talpa | La talpa esce da un buco e si nasconde; lui tocca il buco giusto | Numero di buchi, tempo fuori, oggetto portato dalla talpa, cosa chiedere (buco, oggetto o tutti e due), numero di oggetti tra cui scegliere |
@@ -26,7 +26,7 @@ Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
   - mettere lo schermo intero;
   - cambiare le regolazioni (valgono dalla prova successiva).
 - **Il diario:** riepiloga la giornata e si esporta in CSV, un file che si apre con Excel. Ogni riga è una prova: data, ora, gioco, livello, giusta al primo tentativo sì/no, tempo di risposta.
-- **Uscire dal gioco:** Il bambino non può uscire da solo, perché il menu si raggiunge solo dal pannello.
+- **Uscire dal gioco:** Dario non può uscire da solo, perché il menu si raggiunge solo dal pannello.
 
 ## Note
 - Le figure sono le emoji del dispositivo, quindi cambiano un po' tra iPad, Android e Windows.
