@@ -56,8 +56,8 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 .ogg{width:calc(var(--b)*.36);height:calc(var(--b)*.36);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--b)*.24);line-height:1;margin-bottom:2%;box-shadow:0 0 0 .8vmin #ffd400}
 .ogg:empty{visibility:hidden}
 .scelte{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center}
-.domanda-ogg{display:flex;gap:5vmin}
-.scelta{width:var(--s);height:var(--s);font-size:calc(var(--s)*.62);line-height:1;background:#fff;border-radius:5vmin;display:flex;align-items:center;justify-content:center;border:1.2vmin solid #fff}
+.domanda-ogg{display:grid;gap:3vmin;place-content:center}
+.scelta{width:var(--s);height:var(--s);font-size:calc(var(--s)*.7);line-height:1;background:#fff;border-radius:4vmin;display:flex;align-items:center;justify-content:center;border:1.2vmin solid #fff}
 .scelta.giusta,.carta.giusta{border-color:#2ecc71;box-shadow:0 0 0 1.4vmin #2ecc71;transform:scale(1.12)}
 
 /* INTRUSO */
@@ -127,7 +127,7 @@ const TALPA_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50
 const DEF = {
   global:{volume:0.7, voce:true, complimento:"Bravo Dario!", debounce:400},
   griglia:{lato:3, accese:1, tempoAcceso:2, attesa:0.5},
-  talpa:{buchi:3, tempoFuori:2, oggetto:false, domanda:"buco", scelte:3},
+  talpa:{buchi:3, tempoFuori:2, oggetto:false, domanda:"buco", scelte:4},
   intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)}
 };
 
@@ -190,16 +190,21 @@ if("speechSynthesis" in window){ scegliVoce(); speechSynthesis.onvoiceschanged=s
 /* voce registrata: file audio nella cartella audio/. Se una frase ha più file, ne sceglie uno a caso.
    Se per una frase non c'è nessun file, parla la voce del browser. */
 const REGISTRAZIONI = {
-  complimento: [],      // es. ["audio/bravo-1.mp3","audio/bravo-2.mp3"]
-  luce: [], luci: [], talpaBuco: [], talpaOggetto: [], intruso: []
+  complimento: ["audio/bravo-1.mp3","audio/bravo-2.mp3","audio/bravo-3.mp3"],
+  luce: ["audio/luce.mp3"], luci: ["audio/luci.mp3"],
+  talpaBuco: ["audio/talpa-buco.mp3"], talpaOggetto: ["audio/talpa-oggetto.mp3"],
+  intruso: ["audio/intruso.mp3"]
 };
+/* precarica i file, così la voce parte subito */
+const CACHE_AUDIO = {};
+Object.values(REGISTRAZIONI).flat().forEach(src=>{ try{ const a=new Audio(); a.preload="auto"; a.src=src; CACHE_AUDIO[src]=a; }catch(e){} });
 let audioInCorso=null;
 function suonaRegistrazione(chiave){
   const lista=REGISTRAZIONI[chiave]||[];
   if(!lista.length) return false;
   try{
     if(audioInCorso) audioInCorso.pause();
-    const a=new Audio(pick(lista)); a.volume=Math.max(0,Math.min(1,+S.global.volume));
+    const src=pick(lista), a=CACHE_AUDIO[src]||new Audio(src); a.currentTime=0; a.volume=Math.max(0,Math.min(1,+S.global.volume));
     audioInCorso=a; a.play().catch(()=>{});
     return true;
   }catch(e){ return false; }
@@ -318,8 +323,9 @@ function giocoTalpa(){
   function chiediOggetto(){
     fase="oggetto";
     const opz = shuffle([ogg, ...shuffle(OGGETTI.filter(o=>o!==ogg)).slice(0, Math.max(1,+c.scelte-1))]);
-    pane.innerHTML = `<div class="domanda-ogg">${opz.map(o=>`<div class="scelta emoji">${o}</div>`).join("")}</div>`;
-    pane.style.setProperty("--s", misura(opz.length,1,0.8,0.6,40)+"px");
+    const n=opz.length, cols = n<=2 ? (verticale()?1:2) : 2, rows=Math.ceil(n/cols);
+    pane.innerHTML = `<div class="domanda-ogg" style="grid-template-columns:repeat(${cols},auto)">${opz.map((o,j)=>`<div class="scelta emoji"${n===3&&j===2?' style="grid-column:1 / span 2;justify-self:center"':''}>${o}</div>`).join("")}</div>`;
+    pane.style.setProperty("--s", misura(cols,rows,0.97,0.95,24)+"px");
     pane.hidden=false;
     const els=[...pane.querySelectorAll(".scelta")];
     els.forEach((el,j)=>tocca(el,()=>{
