@@ -125,7 +125,7 @@ const OGGETTI = ["🍎","⚽","🚗","🌸","⭐","🍌","🎈","🔑","🐟","�
 const TALPA_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="64" rx="36" ry="40" fill="#8B5A2B"/><ellipse cx="50" cy="76" rx="23" ry="24" fill="#D2A06E"/><circle cx="37" cy="44" r="7" fill="#fff"/><circle cx="63" cy="44" r="7" fill="#fff"/><circle cx="38" cy="45" r="4" fill="#111"/><circle cx="64" cy="45" r="4" fill="#111"/><ellipse cx="50" cy="58" rx="9" ry="6.5" fill="#FF7FA0"/><path d="M41 67 Q50 74 59 67" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="92" rx="10" ry="6" fill="#D2A06E"/><ellipse cx="78" cy="92" rx="10" ry="6" fill="#D2A06E"/></svg>';
 
 const DEF = {
-  global:{volume:0.7, voce:true, complimento:"Bravo!", debounce:400},
+  global:{volume:0.7, voce:true, complimento:"Bravo Dario!", debounce:400},
   griglia:{lato:3, accese:1, tempoAcceso:2, attesa:0.5},
   talpa:{buchi:3, tempoFuori:2, oggetto:false, domanda:"buco", scelte:3},
   intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)}
@@ -150,6 +150,7 @@ function pulisci(){
   timers.forEach(clearTimeout); timers=[]; bloccato=false; ridimensiona=null;
   document.querySelectorAll(".festa").forEach(e=>e.remove());
   if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(audioInCorso){ audioInCorso.pause(); audioInCorso=null; }
 }
 function schermo(html){ $("#app").innerHTML=html; }
 
@@ -186,8 +187,27 @@ function scegliVoce(){
   voceIt = v.find(x=>/google|elsa|isabella|alice|federica|luca|diego/i.test(x.name)) || v[0] || null;
 }
 if("speechSynthesis" in window){ scegliVoce(); speechSynthesis.onvoiceschanged=scegliVoce; }
-function parla(testo){
-  if(!S.global.voce || !("speechSynthesis" in window) || !testo) return;
+/* voce registrata: file audio nella cartella audio/. Se una frase ha più file, ne sceglie uno a caso.
+   Se per una frase non c'è nessun file, parla la voce del browser. */
+const REGISTRAZIONI = {
+  complimento: [],      // es. ["audio/bravo-1.mp3","audio/bravo-2.mp3"]
+  luce: [], luci: [], talpaBuco: [], talpaOggetto: [], intruso: []
+};
+let audioInCorso=null;
+function suonaRegistrazione(chiave){
+  const lista=REGISTRAZIONI[chiave]||[];
+  if(!lista.length) return false;
+  try{
+    if(audioInCorso) audioInCorso.pause();
+    const a=new Audio(pick(lista)); a.volume=Math.max(0,Math.min(1,+S.global.volume));
+    audioInCorso=a; a.play().catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
+function parla(testo,chiave){
+  if(!S.global.voce) return;
+  if(chiave && suonaRegistrazione(chiave)) return;
+  if(!("speechSynthesis" in window) || !testo) return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(testo);
   u.lang="it-IT"; if(voceIt) u.voice=voceIt; u.rate=0.9; u.pitch=1.1; u.volume=Math.max(0,Math.min(1,+S.global.volume));
@@ -200,7 +220,7 @@ function aiuta(els){
   dopo(3100,()=>els.forEach(el=>el.classList.remove("aiuto")));
 }
 function festeggia(next){
-  suono("ok"); parla(S.global.complimento);
+  suono("ok"); parla(S.global.complimento,"complimento");
   const o=document.createElement("div"); o.className="festa emoji";
   o.innerHTML='<div class="stella">⭐</div>'+Array.from({length:12},(_,i)=>`<span class="sc" style="--a:${i*30}deg">✨</span>`).join("");
   document.body.appendChild(o);
@@ -259,7 +279,7 @@ function giocoGriglia(){
         celle.forEach(el=>el.classList.remove("accesa"));
         dopo(+c.attesa*1000,()=>{
           bloccato=false; t0=performance.now();
-          parla(k>1 ? "Dove erano le luci?" : "Dove era la luce?");
+          parla(k>1 ? "Dove erano le luci?" : "Dove era la luce?", k>1?"luci":"luce");
         });
       });
     });
@@ -308,7 +328,7 @@ function giocoTalpa(){
       else { errori++; aiuta([els[opz.indexOf(ogg)]]); }
     }));
     bloccato=false; if(dom==="oggetto") t0=performance.now();
-    parla("Che cosa aveva la talpa?");
+    parla("Che cosa aveva la talpa?","talpaOggetto");
   }
   function prova(){
     bloccato=true; fase=""; errori=0; pane.hidden=true; pane.innerHTML="";
@@ -325,7 +345,7 @@ function giocoTalpa(){
           talpe[bersaglio].querySelector(".ogg").textContent="";
           t0=performance.now();
           if(dom==="oggetto") chiediOggetto();
-          else { fase="buco"; bloccato=false; parla("Da dove è uscita la talpa?"); }
+          else { fase="buco"; bloccato=false; parla("Da dove è uscita la talpa?","talpaBuco"); }
         });
       });
     });
@@ -373,7 +393,7 @@ function giocoIntruso(){
         } else { errori++; aiuta([carte[tutti.findIndex(x=>x.ok)]]); }
       });
     });
-    dopo(tutti.length*300+500,()=>{ bloccato=false; t0=performance.now(); parla("Trova l'intruso!"); });
+    dopo(tutti.length*300+500,()=>{ bloccato=false; t0=performance.now(); parla("Trova l'intruso!","intruso"); });
   }
   prova();
 }

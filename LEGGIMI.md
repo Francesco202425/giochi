@@ -14,7 +14,7 @@ Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
 | Talpa | La talpa esce da un buco e si nasconde; lui tocca il buco giusto | Numero di buchi, tempo fuori, oggetto portato dalla talpa, cosa chiedere (buco, oggetto o tutti e due), numero di oggetti tra cui scegliere |
 | 🔍 Intruso | In una fila di elementi della stessa categoria, lui tocca quello diverso | Numero di elementi, difficoltà (facile: persone e un cane; media: frutta e una carota), categorie usate |
 
-- **Risposta giusta:** stella, suono e la voce dice il complimento (modificabile, di base "Bravo!").
+- **Risposta giusta:** stella, suono e la voce dice il complimento (modificabile, di base "Bravo Dario!"; se ci sono le registrazioni nella cartella `audio/`, si sente la voce registrata).
 - **Risposta sbagliata:** nessun suono negativo; la risposta giusta pulsa per tre volte e lui può riprovare.
 - **Durata:** il gioco va avanti finché un adulto non lo ferma. Le pause le decidete voi.
 
