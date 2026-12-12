@@ -23,10 +23,10 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 
 /* home */
 .home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:4vmin;flex-wrap:wrap;padding:4vmin}
-.gioco-btn{width:min(28vw,42vh);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
+.gioco-btn{width:min(25vw,40vh);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
 .gioco-btn .ico{font-size:min(12vw,18vh);line-height:1;height:min(14vw,20vh);display:flex;align-items:center}
 .gioco-btn .ico svg{height:100%;width:auto}
-@media (max-aspect-ratio:1/1.15){.home{flex-direction:column}.gioco-btn{width:min(62vw,27vh)}.gioco-btn .ico{font-size:min(26vw,11vh);height:min(28vw,12vh)}.gioco-btn .nome{font-size:min(8vw,4vh)}}
+@media (max-aspect-ratio:1/1.15){.home{display:grid;grid-template-columns:repeat(2,auto);place-content:center}.gioco-btn{width:min(42vw,28vh)}.gioco-btn .ico{font-size:min(18vw,10vh);height:min(20vw,11vh)}.gioco-btn .nome{font-size:min(6vw,3.4vh)}}
 .gioco-btn .nome{font-size:min(4.2vw,6.5vh);font-weight:800;letter-spacing:.02em}
 
 /* aiuto e festa */
@@ -70,6 +70,24 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 .carta{width:var(--c);height:var(--c);background:#fff;border-radius:50%;font-size:calc(var(--c)*.6);line-height:1;display:flex;align-items:center;justify-content:center;border:1vmin solid #fff;box-shadow:0 1.2vmin 3vmin rgba(0,0,0,.55);transition:transform .25s}
 .carta.nuova{animation:entra .45s ease-out both}
 @keyframes entra{from{transform:scale(0)}70%{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* FAMIGLIE e RUMORE */
+.fam{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.titolo-fam{font-size:min(6vw,6vh);font-weight:800;color:#ffd400;text-align:center;padding:0 76px}
+.fila-fam{display:grid;gap:3vmin;place-content:center}
+.fig{width:var(--c);background:#fff;border-radius:3vmin;border:1vmin solid #fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1vmin 3vmin rgba(0,0,0,.5);transition:transform .25s}
+.fig svg{width:100%;aspect-ratio:1;height:auto;display:block}
+.etichetta{font-weight:800;text-align:center;font-size:calc(var(--c)*.13);line-height:1.5;letter-spacing:.02em}
+.fig.nuova{animation:entra .45s ease-out both}
+.fig.presa{border-color:#2ecc71;box-shadow:0 0 0 1.4vmin #2ecc71;transform:scale(1.06)}
+.rum{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh}
+.rum .fig{--c:min(62vw,44vh)}
+.bott{display:flex;gap:4vw}
+.rb{width:min(44vw,42vh);height:min(28vh,36vw);border-radius:4vmin;display:flex;align-items:center;justify-content:center;gap:2vmin;font-weight:800;font-size:min(5vw,4.5vh);color:#111;border:1vmin solid #fff}
+.rb.si{background:#ffd400}.rb.no{background:#bfdbfe}
+.rb svg{height:70%;width:auto}
+.rb.giusta{border-color:#2ecc71;box-shadow:0 0 0 1.4vmin #2ecc71}
+@media (max-aspect-ratio:1/1.15){.rb{flex-direction:column}.rb svg{height:55%}}
 
 /* pannello adulti */
 #pannello{position:fixed;inset:0;z-index:30;background:#f3f4f7;color:#15171c;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:text;-webkit-user-select:text;padding:18px 18px 60px;font-size:17px}
@@ -124,11 +142,14 @@ const OGGETTI = ["🍎","⚽","🚗","🌸","⭐","🍌","🎈","🔑","🐟","�
 
 const TALPA_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="64" rx="36" ry="40" fill="#8B5A2B"/><ellipse cx="50" cy="76" rx="23" ry="24" fill="#D2A06E"/><circle cx="37" cy="44" r="7" fill="#fff"/><circle cx="63" cy="44" r="7" fill="#fff"/><circle cx="38" cy="45" r="4" fill="#111"/><circle cx="64" cy="45" r="4" fill="#111"/><ellipse cx="50" cy="58" rx="9" ry="6.5" fill="#FF7FA0"/><path d="M41 67 Q50 74 59 67" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="92" rx="10" ry="6" fill="#D2A06E"/><ellipse cx="78" cy="92" rx="10" ry="6" fill="#D2A06E"/></svg>';
 
+const ICO_FAM = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#3b82f6"/><polygon points="72,8 94,48 50,48" fill="#43a047"/><rect x="10" y="56" width="36" height="36" fill="#f59e0b"/><rect x="56" y="58" width="34" height="34" rx="4" fill="#e53935"/></svg>';
+const ICO_RUM_HOME = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#ffd400"/><path d="M60 36q10 14 0 28M71 26q18 24 0 48" stroke="#ffd400" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
 const DEF = {
   global:{volume:0.7, voce:true, complimento:"Bravo Dario!", debounce:400},
   griglia:{lato:3, accese:1, tempoAcceso:2, attesa:0.5},
   talpa:{buchi:3, tempoFuori:2, oggetto:false, domanda:"buco", scelte:4},
-  intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)}
+  intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)},
+  famiglie:{famiglie:["rossi","forme","cerchi","animali"], carte:4, trova:1, parole:true, versi:true}
 };
 
 /* ---------- impostazioni salvate sul dispositivo ---------- */
@@ -193,7 +214,8 @@ const REGISTRAZIONI = {
   complimento: ["audio/bravo-1.mp3","audio/bravo-2.mp3","audio/bravo-3.mp3"],
   luce: ["audio/luce.mp3"], luci: ["audio/luci.mp3"],
   talpaBuco: ["audio/talpa-buco.mp3"], talpaOggetto: ["audio/talpa-oggetto.mp3"],
-  intruso: ["audio/intruso.mp3"]
+  intruso: ["audio/intruso.mp3"],
+  famRossi: [], famForme: [], famCerchi: [], famAnimali: [], rumore: []
 };
 /* precarica i file, così la voce parte subito */
 const CACHE_AUDIO = {};
@@ -244,7 +266,9 @@ window.addEventListener("resize",()=>{ if(ridimensiona) ridimensiona(); });
 const GIOCHI = [
   {id:"griglia", nome:"Luci", ico:'<span class="emoji">💡</span>', fn:()=>giocoGriglia()},
   {id:"talpa", nome:"Talpa", ico:TALPA_SVG, fn:()=>giocoTalpa()},
-  {id:"intruso", nome:"Intruso", ico:'<span class="emoji">🔍</span>', fn:()=>giocoIntruso()}
+  {id:"intruso", nome:"Intruso", ico:'<span class="emoji">🔍</span>', fn:()=>giocoIntruso()},
+  {id:"famiglie", nome:"Famiglie", ico:ICO_FAM, fn:()=>giocoFamiglie()},
+  {id:"rumore", nome:"Rumore?", ico:ICO_RUM_HOME, fn:()=>giocoRumore()}
 ];
 function home(){
   pulisci(); corrente=null;
@@ -404,6 +428,143 @@ function giocoIntruso(){
   prova();
 }
 
+/* ---------- GIOCHI 4 e 5: FAMIGLIE (categorie) e RUMORE (fa rumore o no?) ---------- */
+/* figure disegnate a mano in SVG, stile ad alto contrasto */
+const NUVOLA = c=>`<g fill="${c}"><circle cx="34" cy="40" r="14"/><circle cx="52" cy="31" r="18"/><circle cx="69" cy="41" r="13"/><rect x="21" y="40" width="60" height="15" rx="7.5"/></g>`;
+const GOCCIA = (x,y)=>`<path d="M${x} ${y} q-5 7 0 10 q5 -3 0 -10z" fill="#1e40af"/>`;
+const FIOCCO = (x,y)=>`<path d="M${x-5} ${y}h10M${x} ${y-5}v10M${x-3.5} ${y-3.5}l7 7M${x+3.5} ${y-3.5}l-7 7" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>`;
+const FIG = {
+  scarpe:{n:"scarpe", band:"#e53935", fam:["rossi"], rumore:false, svg:
+    `<ellipse cx="32" cy="56" rx="14" ry="27" fill="#e53935"/><ellipse cx="68" cy="56" rx="14" ry="27" fill="#e53935"/><ellipse cx="32" cy="43" rx="8" ry="10" fill="#111"/><ellipse cx="68" cy="43" rx="8" ry="10" fill="#111"/><rect x="18" y="54" width="28" height="5" rx="2" fill="#111"/><rect x="54" y="54" width="28" height="5" rx="2" fill="#111"/><circle cx="32" cy="70" r="3.5" fill="#fff"/><circle cx="68" cy="70" r="3.5" fill="#fff"/>`},
+  casa:{n:"casa", band:"#e53935", fam:["rossi"], rumore:false, svg:
+    `<rect x="62" y="20" width="8" height="18" fill="#e53935"/><polygon points="16,48 50,16 84,48" fill="#111"/><rect x="24" y="46" width="52" height="40" fill="#e53935"/><rect x="31" y="54" width="12" height="11" fill="#fff"/><rect x="57" y="54" width="12" height="11" fill="#fff"/><path d="M43 86v-12a7 7 0 0 1 14 0v12z" fill="#111"/>`},
+  bambola:{n:"bambola", band:"#e53935", fam:["rossi"], rumore:false, svg:
+    `<path d="M50 12c14 0 20 10 18 24c14 8 18 24 14 36c-3 10-14 15-32 15s-29-5-32-15c-4-12 0-28 14-36c-2-14 4-24 18-24z" fill="#e53935"/><circle cx="50" cy="35" r="13" fill="#ffe3d3"/><circle cx="45" cy="33" r="2" fill="#111"/><circle cx="55" cy="33" r="2" fill="#111"/><circle cx="42" cy="39" r="3" fill="#ff8a9a"/><circle cx="58" cy="39" r="3" fill="#ff8a9a"/><path d="M47 41q3 2 6 0" stroke="#111" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="70" rx="17" ry="13" fill="#fbbf24"/><circle cx="50" cy="70" r="5" fill="#e53935"/><circle cx="50" cy="70" r="2" fill="#fff"/>`},
+  fragola:{n:"fragola", band:"#e53935", fam:["rossi"], rumore:false, svg:
+    `<path d="M50 88C30 76 20 58 24 44C28 32 40 30 50 34C60 30 72 32 76 44C80 58 70 76 50 88z" fill="#e53935"/><path d="M34 36L42 22L50 32L58 22L66 36Q50 30 34 36z" fill="#2e7d32"/>`+
+    [[38,46],[50,44],[62,46],[34,58],[46,56],[58,57],[68,58],[42,68],[54,68],[48,78]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.4" fill="#fde68a"/>`).join("")},
+  cerchio:{n:"cerchio", band:"#1e40af", fam:["forme","cerchi"], svg:`<circle cx="50" cy="52" r="32" fill="#1e40af"/>`},
+  triangolo:{n:"triangolo", band:"#2e7d32", fam:["forme"], svg:`<polygon points="50,16 86,84 14,84" fill="#2e7d32"/>`},
+  quadrato:{n:"quadrato", band:"#f59e0b", chiaro:true, fam:["forme"], svg:`<rect x="20" y="22" width="60" height="60" fill="#f59e0b"/>`},
+  spirale:{n:"spirale", band:"#111", fam:["forme"], svg:
+    `<path d="M50 52a4 4 0 0 1 8 0a8 8 0 0 1-16 0a12 12 0 0 1 24 0a16 16 0 0 1-32 0a20 20 0 0 1 40 0a24 24 0 0 1-48 0a28 28 0 0 1 56 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`},
+  palla:{n:"palla", band:"#111", fam:["cerchi"], no:["rossi"], svg:
+    `<circle cx="50" cy="52" r="32" fill="#1e40af"/><path d="M50 20A32 32 0 0 1 50 84Z" fill="#2e7d32"/><ellipse cx="50" cy="52" rx="14" ry="32" fill="#e53935"/><ellipse cx="50" cy="52" rx="5" ry="32" fill="#f59e0b"/><circle cx="50" cy="52" r="32" fill="none" stroke="#111" stroke-width="2"/>`},
+  mela:{n:"mela", band:"#2e7d32", fam:["cerchi"], rumore:false, svg:
+    `<path d="M50 34C38 24 18 30 20 52C22 74 38 88 50 82C62 88 78 74 80 52C82 30 62 24 50 34z" fill="#43a047"/><path d="M50 34q2-10 6-16" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 22q14-8 20 2q-12 8-20-2z" fill="#2e7d32"/>`},
+  pesce:{n:"pesce rosso", band:"#1e40af", fam:["cerchi","animali"], no:["rossi"], rumore:false, svg:
+    `<path d="M20 56C22 76 34 83 50 83S78 76 80 56Z" fill="#1e40af"/><path d="M38 26C14 40 16 82 50 84C84 82 86 40 62 26" fill="none" stroke="#111" stroke-width="4"/><path d="M34 25h32" stroke="#111" stroke-width="5" stroke-linecap="round"/><ellipse cx="48" cy="67" rx="9" ry="5.5" fill="#e53935"/><path d="M56 67l9-6v12z" fill="#e53935"/><circle cx="44" cy="66" r="1.4" fill="#fff"/>`},
+  chiocciola:{n:"chiocciola", band:"#2e7d32", fam:["cerchi","animali"], rumore:false, svg:
+    `<path d="M10 84Q12 74 28 74H72Q80 74 82 62L88 64Q89 84 70 84Z" fill="#43a047"/><path d="M82 64l-3-15M86 64l7-13" stroke="#43a047" stroke-width="3" stroke-linecap="round"/><circle cx="79" cy="48" r="3" fill="#43a047"/><circle cx="93" cy="50" r="3" fill="#43a047"/><circle cx="44" cy="54" r="22" fill="#f59e0b"/><path d="M44 54a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0a15 15 0 0 1 30 0a18 18 0 0 1-36 0" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`},
+  gatto:{n:"gatto", band:"#111", fam:["animali"], rumore:true, verso:"Miao!", svg:
+    `<path d="M68 84q20-2 15-24" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="76" rx="21" ry="14" fill="#111"/><path d="M36 46L30 22L46 36ZM64 46L70 22L54 36Z" fill="#111"/><circle cx="50" cy="48" r="19" fill="#111"/><ellipse cx="43" cy="46" rx="4.5" ry="5.5" fill="#fbbf24"/><ellipse cx="57" cy="46" rx="4.5" ry="5.5" fill="#fbbf24"/><ellipse cx="43" cy="46" rx="1.6" ry="4.5" fill="#111"/><ellipse cx="57" cy="46" rx="1.6" ry="4.5" fill="#111"/><path d="M47 54h6l-3 3z" fill="#ff8a9a"/><path d="M28 54h13M28 59l13-2M72 54H59M72 59l-13-2" stroke="#fff" stroke-width="1.3"/>`},
+  elefante:{n:"elefante", band:"#4b5563", fam:["animali"], rumore:true, verso:"Prrr!", svg:
+    `<path d="M84 52q7 6 3 15" stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="38" y="64" width="11" height="22" rx="3" fill="#6b7280"/><rect x="66" y="64" width="11" height="22" rx="3" fill="#6b7280"/><ellipse cx="58" cy="56" rx="28" ry="20" fill="#6b7280"/><path d="M20 50Q12 70 22 84" stroke="#6b7280" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="46" r="17" fill="#6b7280"/><ellipse cx="40" cy="47" rx="10" ry="15" fill="#4b5563"/><circle cx="25" cy="42" r="2.6" fill="#111"/>`},
+  pioggia:{n:"pioggia", band:"#1e40af", fam:[], rumore:true, verso:"Plic, plic!", svg:
+    NUVOLA("#111")+[[30,64],[46,70],[62,64],[38,80],[56,82],[72,76]].map(([x,y])=>GOCCIA(x,y)).join("")},
+  aereo:{n:"aereo", band:"#1e40af", fam:[], rumore:true, verso:"Vrooom!", svg:
+    `<path d="M44 49L30 20H40L60 49zM44 55L30 84H40L60 55z" fill="#1e40af"/><path d="M18 50L11 34H20L29 47z" fill="#1e40af"/><ellipse cx="50" cy="52" rx="36" ry="9" fill="#1e40af"/><circle cx="76" cy="50" r="3" fill="#fff"/><circle cx="66" cy="50" r="2.6" fill="#fff"/><circle cx="35" cy="50" r="2.6" fill="#fff"/><circle cx="26" cy="50" r="2.6" fill="#fff"/>`},
+  automobile:{n:"automobile", band:"#111", fam:[], rumore:true, verso:"Brum, brum!", svg:
+    `<path d="M12 68V58Q12 50 21 50L32 33Q35 29 41 29H61Q67 29 70 33L81 50Q90 50 90 59V68Z" fill="#111"/><path d="M36 48L43 35H50V48ZM56 48V35H63L69 48Z" fill="#fff"/><circle cx="30" cy="70" r="10" fill="#111" stroke="#fff" stroke-width="2"/><circle cx="72" cy="70" r="10" fill="#111" stroke="#fff" stroke-width="2"/><circle cx="30" cy="70" r="4" fill="#9ca3af"/><circle cx="72" cy="70" r="4" fill="#9ca3af"/>`},
+  albero:{n:"albero", band:"#2e7d32", fam:[], rumore:false, svg:
+    `<rect x="44" y="70" width="12" height="17" fill="#6d4c41"/><polygon points="50,12 76,46 24,46" fill="#2e7d32"/><polygon points="50,28 82,72 18,72" fill="#2e7d32"/>`},
+  cubi:{n:"cubi", band:"#f59e0b", chiaro:true, fam:[], rumore:false, svg:
+    `<rect x="39" y="14" width="22" height="22" fill="#f59e0b"/><rect x="36" y="36" width="28" height="24" fill="#1e40af"/><rect x="33" y="60" width="34" height="27" fill="#111"/><circle cx="50" cy="25" r="3" fill="#111"/><circle cx="44" cy="44" r="2.6" fill="#fff"/><circle cx="56" cy="52" r="2.6" fill="#fff"/><circle cx="41" cy="67" r="2.6" fill="#fff"/><circle cx="50" cy="73.5" r="2.6" fill="#fff"/><circle cx="59" cy="80" r="2.6" fill="#fff"/>`},
+  neve:{n:"neve", band:"#60a5fa", chiaro:true, fam:[], rumore:false, svg:
+    NUVOLA("#1e3a8a")+[[30,66],[48,72],[66,66],[38,84],[58,85],[74,80]].map(([x,y])=>FIOCCO(x,y)).join("")}
+};
+const FAMIGLIE = {
+  rossi:{n:"cose rosse", t:"Trova le cose rosse!", rec:"famRossi"},
+  forme:{n:"forme", t:"Trova le forme!", rec:"famForme"},
+  cerchi:{n:"cose rotonde", t:"Trova le cose rotonde!", rec:"famCerchi"},
+  animali:{n:"animali", t:"Trova gli animali!", rec:"famAnimali"}
+};
+const ICO_RUMORE = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#111"/><path d="M60 36q10 14 0 28M71 26q18 24 0 48" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
+const ICO_SILENZIO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#111"/><path d="M62 38l24 24M86 38L62 62" stroke="#e53935" stroke-width="8" stroke-linecap="round"/></svg>';
+
+function cartaFig(id){
+  const f=FIG[id];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${f.svg}</svg>`+
+    (S.famiglie.parole ? `<div class="etichetta" style="background:${f.band};color:${f.chiaro?"#111":"#fff"}">${f.n}</div>` : "");
+}
+
+function giocoFamiglie(){
+  const c=S.famiglie, tot=Math.max(3,+c.carte);
+  schermo(`<div class="fam"><div class="titolo-fam"></div><div class="fila-fam"></div></div>`);
+  const fila=$(".fila-fam"), tit=$(".titolo-fam");
+  ridimensiona=()=>{
+    const vert=verticale(), cols = vert ? (tot<=3?1:2) : (tot<=4?tot:Math.ceil(tot/2)), rows=Math.ceil(tot/cols);
+    const alt = c.parole ? 1.2 : 1;
+    fila.style.gridTemplateColumns=`repeat(${cols},auto)`;
+    fila.style.setProperty("--c", Math.floor(Math.min(innerWidth*0.9/cols, innerHeight*0.74/(rows*alt)) - 26)+"px");
+  };
+  ridimensiona();
+  let prec="";
+  function prova(){
+    bloccato=true; fila.innerHTML="";
+    const scelte=(c.famiglie||[]).filter(k=>FAMIGLIE[k]), fams=scelte.length?scelte:Object.keys(FAMIGLIE);
+    let fam; do{ fam=pick(fams); } while(fams.length>1 && fam===prec);
+    prec=fam;
+    const membri=Object.keys(FIG).filter(id=>FIG[id].fam.includes(fam));
+    const altri=Object.keys(FIG).filter(id=>!FIG[id].fam.includes(fam) && !(FIG[id].no||[]).includes(fam));
+    const k=Math.max(1, Math.min(+c.trova, membri.length, tot-1));
+    const tutti=shuffle([...shuffle(membri).slice(0,k).map(id=>({id,ok:true})), ...shuffle(altri).slice(0,tot-k).map(id=>({id,ok:false}))]);
+    tit.textContent=FAMIGLIE[fam].t;
+    let presi=0, errori=0, t0=0;
+    const carte=[];
+    tutti.forEach((o,i)=>{
+      const d=document.createElement("div");
+      d.className="fig nuova"; d.innerHTML=cartaFig(o.id); d.style.animationDelay=(i*0.25)+"s";
+      d.addEventListener("animationend",ev=>{ if(ev.animationName==="entra"){ d.classList.remove("nuova"); d.style.animationDelay=""; } });
+      fila.appendChild(d); carte.push(d);
+      tocca(d,()=>{
+        if(bloccato) return;
+        if(o.ok){
+          if(d.classList.contains("presa")) return;
+          d.classList.remove("aiuto"); d.classList.add("presa"); suono("pop"); presi++;
+          if(presi===k){
+            bloccato=true;
+            logga("Famiglie", `${FAMIGLIE[fam].n} · ${k} da trovare su ${tot} carte`, errori===0, performance.now()-t0);
+            dopo(300,()=>festeggia(prova));
+          }
+        } else {
+          errori++; aiuta(carte.filter((x,j)=>tutti[j].ok && !x.classList.contains("presa")));
+        }
+      });
+    });
+    dopo(tutti.length*250+500,()=>{ bloccato=false; t0=performance.now(); parla(FAMIGLIE[fam].t, FAMIGLIE[fam].rec); });
+  }
+  prova();
+}
+
+function giocoRumore(){
+  const c=S.famiglie;
+  const ids=Object.keys(FIG).filter(id=>typeof FIG[id].rumore==="boolean");
+  schermo(`<div class="rum"><div class="fig grande"></div><div class="bott"><div class="rb si">${ICO_RUMORE}<span>Fa rumore</span></div><div class="rb no">${ICO_SILENZIO}<span>Silenzio</span></div></div></div>`);
+  const card=$(".rum .fig"), bSi=$(".rb.si"), bNo=$(".rb.no");
+  let cur=null, prec="", errori=0, t0=0;
+  function risposta(v,btn){
+    if(bloccato) return;
+    if(FIG[cur].rumore===v){
+      bloccato=true; btn.classList.remove("aiuto"); btn.classList.add("giusta");
+      logga("Rumore", FIG[cur].n, errori===0, performance.now()-t0);
+      const verso = v && c.versi ? FIG[cur].verso : "";
+      if(verso){ parla(verso); dopo(1300,()=>festeggia(prova)); } else dopo(300,()=>festeggia(prova));
+    } else { errori++; aiuta([FIG[cur].rumore ? bSi : bNo]); }
+  }
+  tocca(bSi,()=>risposta(true,bSi));
+  tocca(bNo,()=>risposta(false,bNo));
+  function prova(){
+    bloccato=true; errori=0; bSi.classList.remove("giusta"); bNo.classList.remove("giusta");
+    do{ cur=pick(ids); } while(ids.length>1 && cur===prec);
+    prec=cur;
+    card.innerHTML=cartaFig(cur);
+    card.classList.remove("nuova"); void card.offsetWidth; card.classList.add("nuova");
+    dopo(700,()=>{ bloccato=false; t0=performance.now(); parla("Fa rumore?","rumore"); });
+  }
+  prova();
+}
+
 /* ---------- PANNELLO ADULTI ---------- */
 const CAMPI = [
   ["Generale",[
@@ -428,7 +589,14 @@ const CAMPI = [
   ["🔍 Intruso",[
     ["intruso.elementi","Elementi in tutto (intruso compreso)","range",3,8,1],
     ["intruso.difficolta","Difficoltà","select",[["facile","Facile: intruso molto diverso (persone e un cane)"],["media","Media: intruso simile (frutta e una carota)"]]],
-    ["intruso.categorie","Categorie usate","multi"]
+    ["intruso.categorie","Categorie usate","multi",Object.entries(CAT).map(([k,o])=>[k,`<span class="emoji">${o.e[0]}</span> ${o.n}`])]
+  ]],
+  ["Famiglie e Rumore?",[
+    ["famiglie.famiglie","Famiglie usate","multi",Object.entries(FAMIGLIE).map(([k,o])=>[k,o.n])],
+    ["famiglie.carte","Carte in tutto (Famiglie)","range",3,8,1],
+    ["famiglie.trova","Quante carte della famiglia trovare","range",1,3,1],
+    ["famiglie.parole","Mostra la parola sotto la figura","check"],
+    ["famiglie.versi","Rumore?: dopo la risposta giusta dice il verso (miao, brum brum...)","check"]
   ]]
 ];
 const leggi = p=>{ const [a,b]=p.split("."); return S[a][b]; };
@@ -474,7 +642,7 @@ function apriPannello(){
       else if(tipo==="check") h+=`<div class="riga"><label for="${id}">${lab}</label><input type="checkbox" id="${id}" data-p="${path}" ${v?"checked":""}></div>`;
       else if(tipo==="text") h+=`<div class="riga"><label for="${id}">${lab}</label><input type="text" id="${id}" data-p="${path}" value="${String(v).replace(/"/g,"&quot;")}"></div>`;
       else if(tipo==="select") h+=`<div class="riga"><label for="${id}">${lab}</label><select id="${id}" data-p="${path}">${a.map(([k,t])=>`<option value="${k}" ${k===v?"selected":""}>${t}</option>`).join("")}</select></div>`;
-      else if(tipo==="multi") h+=`<div class="riga"><label>${lab}</label></div><div class="cats">${Object.entries(CAT).map(([k,o])=>`<label><input type="checkbox" data-cat="${k}" ${v.includes(k)?"checked":""}> <span class="emoji">${o.e[0]}</span> ${o.n}</label>`).join("")}</div>`;
+      else if(tipo==="multi") h+=`<div class="riga"><label>${lab}</label></div><div class="cats">${a.map(([k,t])=>`<label><input type="checkbox" data-m="${path}" data-k="${k}" ${v.includes(k)?"checked":""}> ${t}</label>`).join("")}</div>`;
     });
   });
   p.innerHTML=h; p.hidden=false; p.scrollTop=0;
@@ -487,9 +655,9 @@ function apriPannello(){
       if(el.type==="range") el.nextElementSibling.textContent=v;
     });
   });
-  p.querySelectorAll("[data-cat]").forEach(el=>el.addEventListener("change",()=>{
-    const sel=[...p.querySelectorAll("[data-cat]")].filter(x=>x.checked).map(x=>x.dataset.cat);
-    scrivi("intruso.categorie", sel);
+  p.querySelectorAll("[data-m]").forEach(el=>el.addEventListener("change",()=>{
+    const sel=[...p.querySelectorAll(`[data-m="${el.dataset.m}"]`)].filter(x=>x.checked).map(x=>x.dataset.k);
+    scrivi(el.dataset.m, sel);
   }));
   $("#b-riprendi").onclick=()=>chiudiPannello(corrente);
   $("#b-menu").onclick=()=>chiudiPannello(null);

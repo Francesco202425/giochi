@@ -1,6 +1,6 @@
 # Giochi: istruzioni per genitori e terapista
 
-Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
+Cinque giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
 
 ## Aprire
 - **PC:** doppio clic su `index.html`, che si apre in Chrome o Edge.
@@ -13,6 +13,8 @@ Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
 | 💡 Luci | Si accendono e si spengono 1-3 celle; lui tocca quelle che erano accese | Griglia da 2x2 a 4x4, numero di luci, tempo di accensione, attesa prima di rispondere |
 | Talpa | La talpa esce da un buco e si nasconde; lui tocca il buco giusto | Numero di buchi, tempo fuori, oggetto portato dalla talpa, cosa chiedere (buco, oggetto o tutti e due), numero di oggetti tra cui scegliere |
 | 🔍 Intruso | In una fila di elementi della stessa categoria, lui tocca quello diverso | Numero di elementi, difficoltà (facile: persone e un cane; media: frutta e una carota), categorie usate |
+| Famiglie | Compare la richiesta ("Trova le cose rosse!", "le forme", "le cose rotonde", "gli animali"); lui tocca le carte di quella famiglia | Famiglie usate, numero di carte (3-8), quante carte trovare (1-3), parola sotto la figura sì/no |
+| Rumore? | Compare una figura grande; lui tocca "Fa rumore" o "Silenzio" | Il verso dopo la risposta giusta (miao, brum brum...) sì/no |
 
 - **Risposta giusta:** stella, suono e la voce dice il complimento (modificabile, di base "Bravo Dario!"; se ci sono le registrazioni nella cartella `audio/`, si sente la voce registrata).
 - **Risposta sbagliata:** nessun suono negativo; la risposta giusta pulsa per tre volte e lui può riprovare.
@@ -29,6 +31,6 @@ Tre giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
 - **Uscire dal gioco:** Dario non può uscire da solo, perché il menu si raggiunge solo dal pannello.
 
 ## Note
-- Le figure sono le emoji del dispositivo, quindi cambiano un po' tra iPad, Android e Windows.
+- Le figure di Famiglie e Rumore? sono disegni originali nello stile ad alto contrasto delle carte per bambini. Quelle degli altri giochi sono le emoji del dispositivo, quindi cambiano un po' tra iPad, Android e Windows.
 - La voce è quella italiana del browser e cambia da dispositivo a dispositivo. Se suona male o manca, si può spegnere dal pannello.
 - Cancellare i dati del browser cancella anche diario e regolazioni.
