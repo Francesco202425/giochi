@@ -1,6 +1,6 @@
 # Giochi: istruzioni per genitori e terapista
 
-Sei giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
+Sette giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
 
 ## Aprire
 - **PC:** doppio clic su `index.html`, che si apre in Chrome o Edge.
@@ -16,6 +16,7 @@ Sei giochi in una sola pagina, `index.html`. Non serve internet, non ci sono acc
 | Famiglie | Compare la richiesta ("Trova le cose rosse!", "le forme", "le cose rotonde", "gli animali"); lui tocca le carte di quella famiglia | Famiglie usate, numero di carte (3-8), quante carte trovare (1-3), parola sotto la figura sì/no |
 | Rumore? | Compare una figura grande; lui tocca "Fa rumore" o "Silenzio" | Il verso dopo la risposta giusta (miao, brum brum...) sì/no |
 | Animale? | Compare una figura grande; lui tocca "Sì" se è un animale, "No" se non lo è | Il verso dopo il sì giusto (muuu, beee, bau...) sì/no |
+| Numeri | La voce dice "Trova il due!"; lui tocca il numero giusto. Toccando la scritta in alto la voce ripete | Quanti numeri mostrare (2-5), numero più alto (3-10), solo il numero oppure il numero con gli oggetti sotto, numero da trovare scritto in alto sì/no |
 
 - **Risposta giusta:** stella, suono e la voce dice il complimento (modificabile, di base "Bravo Dario!"; se ci sono le registrazioni nella cartella `audio/`, si sente la voce registrata).
 - **Risposta sbagliata:** nessun suono negativo; la risposta giusta pulsa per tre volte e lui può riprovare.

@@ -22,12 +22,12 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 @keyframes carica{from{transform:scale(.2);opacity:.3}to{transform:scale(1);opacity:1}}
 
 /* home */
-.home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:4vmin;flex-wrap:wrap;padding:4vmin}
-.gioco-btn{width:min(25vw,40vh);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
-.gioco-btn .ico{font-size:min(12vw,18vh);line-height:1;height:min(14vw,20vh);display:flex;align-items:center}
+.home{position:fixed;inset:0;display:flex;align-items:center;align-content:center;justify-content:center;gap:4vmin;flex-wrap:wrap;padding:4vmin}
+.gioco-btn{width:min(20.5vw,40vh);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
+.gioco-btn .ico{font-size:min(10vw,18vh);line-height:1;height:min(11vw,20vh);display:flex;align-items:center}
 .gioco-btn .ico svg{height:100%;width:auto}
-@media (max-aspect-ratio:1/1.15){.home{display:grid;grid-template-columns:repeat(2,auto);place-content:center}.gioco-btn{width:min(42vw,28vh)}.gioco-btn .ico{font-size:min(18vw,10vh);height:min(20vw,11vh)}.gioco-btn .nome{font-size:min(6vw,3.4vh)}}
-.gioco-btn .nome{font-size:min(4.2vw,6.5vh);font-weight:800;letter-spacing:.02em}
+.gioco-btn .nome{font-size:min(3.5vw,5.6vh);font-weight:800;letter-spacing:.02em}
+@media (max-aspect-ratio:1/1.15){.home{display:grid;grid-template-columns:repeat(2,auto);place-content:center;gap:3vmin}.gioco-btn{width:min(42vw,20.5vh)}.gioco-btn .ico{font-size:min(18vw,9vh);height:min(20vw,10vh)}.gioco-btn .nome{font-size:min(6vw,3vh)}}
 
 /* aiuto e festa */
 .aiuto{animation:aiuto 1s ease-in-out 3!important}
@@ -89,6 +89,18 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 .rb.giusta{border-color:#2ecc71;box-shadow:0 0 0 1.4vmin #2ecc71}
 @media (max-aspect-ratio:1/1.15){.rb{flex-direction:column}.rb svg{height:55%}}
 
+/* NUMERI */
+.fila-num{display:flex;flex-wrap:wrap;justify-content:center}
+.fig.num{height:var(--c);color:#111;align-items:center;justify-content:center}
+.fig.num.con-ogg{height:calc(var(--c)*1.5);justify-content:space-between}
+.cifra{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:calc(var(--c)*.82);line-height:1;height:calc(var(--c)*.84);display:flex;align-items:center}
+.ogg-num{width:100%;height:calc(var(--c)*.58);display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:.5vmin solid #d1d5db}
+.riga-ogg{display:flex;justify-content:center;width:100%;min-height:0;max-height:100%}
+.riga-ogg svg{flex:none;height:auto;max-height:calc(var(--c)*.5)}
+.ogg-num.due svg{max-height:calc(var(--c)*.27)}
+.ripeti{display:flex;align-items:center;gap:2vmin}
+.ripeti svg{height:1.5em;width:auto}
+
 /* pannello adulti */
 #pannello{position:fixed;inset:0;z-index:30;background:#f3f4f7;color:#15171c;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:text;-webkit-user-select:text;padding:18px 18px 60px;font-size:17px}
 #pannello h1{font-size:22px;margin-bottom:10px}
@@ -143,6 +155,8 @@ const OGGETTI = ["🍎","⚽","🚗","🌸","⭐","🍌","🎈","🔑","🐟","�
 const TALPA_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="64" rx="36" ry="40" fill="#8B5A2B"/><ellipse cx="50" cy="76" rx="23" ry="24" fill="#D2A06E"/><circle cx="37" cy="44" r="7" fill="#fff"/><circle cx="63" cy="44" r="7" fill="#fff"/><circle cx="38" cy="45" r="4" fill="#111"/><circle cx="64" cy="45" r="4" fill="#111"/><ellipse cx="50" cy="58" rx="9" ry="6.5" fill="#FF7FA0"/><path d="M41 67 Q50 74 59 67" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="92" rx="10" ry="6" fill="#D2A06E"/><ellipse cx="78" cy="92" rx="10" ry="6" fill="#D2A06E"/></svg>';
 
 const ICO_FAM = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#3b82f6"/><polygon points="72,8 94,48 50,48" fill="#43a047"/><rect x="10" y="56" width="36" height="36" fill="#f59e0b"/><rect x="56" y="58" width="34" height="34" rx="4" fill="#e53935"/></svg>';
+const ICO_NUM = '<svg viewBox="0 0 120 100" aria-hidden="true"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="62" text-anchor="middle"><text x="22" y="72" fill="#ffd400">1</text><text x="60" y="72" fill="#60a5fa">2</text><text x="98" y="72" fill="#4ade80">3</text></g></svg>';
+const ICO_ASCOLTA = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#ffd400"/><path d="M60 36q10 14 0 28M71 26q18 24 0 48" stroke="#ffd400" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
 const ICO_ZAMPA = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffd400"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="24" cy="40" rx="9" ry="12"/><ellipse cx="42" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="77" cy="40" rx="9" ry="12"/></g></svg>';
 const ICO_RUM_HOME = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#ffd400"/><path d="M60 36q10 14 0 28M71 26q18 24 0 48" stroke="#ffd400" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
 const DEF = {
@@ -150,7 +164,8 @@ const DEF = {
   griglia:{lato:3, accese:1, tempoAcceso:2, attesa:0.5},
   talpa:{buchi:3, tempoFuori:2, oggetto:false, domanda:"buco", scelte:4},
   intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)},
-  famiglie:{famiglie:["rossi","forme","cerchi","animali"], carte:4, trova:1, parole:true, versi:true}
+  famiglie:{famiglie:["rossi","forme","cerchi","animali"], carte:4, trova:1, parole:true, versi:true},
+  numeri:{quanti:3, max:5, aspetto:"oggetti", scritto:false}
 };
 
 /* ---------- impostazioni salvate sul dispositivo ---------- */
@@ -216,7 +231,8 @@ const REGISTRAZIONI = {
   luce: ["audio/luce.mp3"], luci: ["audio/luci.mp3"],
   talpaBuco: ["audio/talpa-buco.mp3"], talpaOggetto: ["audio/talpa-oggetto.mp3"],
   intruso: ["audio/intruso.mp3"],
-  famRossi: [], famForme: [], famCerchi: [], famAnimali: [], rumore: [], animale: []
+  famRossi: [], famForme: [], famCerchi: [], famAnimali: [], rumore: [], animale: [],
+  num1: [], num2: [], num3: [], num4: [], num5: [], num6: [], num7: [], num8: [], num9: [], num10: []
 };
 /* precarica i file, così la voce parte subito */
 const CACHE_AUDIO = {};
@@ -270,7 +286,8 @@ const GIOCHI = [
   {id:"intruso", nome:"Intruso", ico:'<span class="emoji">🔍</span>', fn:()=>giocoIntruso()},
   {id:"famiglie", nome:"Famiglie", ico:ICO_FAM, fn:()=>giocoFamiglie()},
   {id:"rumore", nome:"Rumore?", ico:ICO_RUM_HOME, fn:()=>giocoRumore()},
-  {id:"animale", nome:"Animale?", ico:ICO_ZAMPA, fn:()=>giocoAnimale()}
+  {id:"animale", nome:"Animale?", ico:ICO_ZAMPA, fn:()=>giocoAnimale()},
+  {id:"numeri", nome:"Numeri", ico:ICO_NUM, fn:()=>giocoNumeri()}
 ];
 function home(){
   pulisci(); corrente=null;
@@ -598,6 +615,66 @@ function giocoSiNo(g){
   prova();
 }
 
+/* ---------- GIOCO 7: NUMERI (riconosci il numero) ---------- */
+const PAROLE_NUM = ["","l'uno","il due","il tre","il quattro","il cinque","il sei","il sette","l'otto","il nove","il dieci"];
+const ARANCIA = '<circle cx="50" cy="54" r="32" fill="#f97316"/><path d="M50 24q2-8 8-11" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M57 18q16-8 23 3q-13 9-23-3z" fill="#2e7d32"/><g fill="#c2410c"><circle cx="38" cy="46" r="1.8"/><circle cx="52" cy="42" r="1.8"/><circle cx="64" cy="52" r="1.8"/><circle cx="44" cy="62" r="1.8"/><circle cx="58" cy="68" r="1.8"/></g>';
+const OGG_NUM = [FIG.mela.svg, ARANCIA, FIG.fragola.svg, FIG.banana.svg, FIG.palla.svg, FIG.automobile.svg, FIG.gatto.svg, FIG.cane.svg];
+
+/* gli oggetti stanno su una riga fino a 3, poi su due righe: 4=2+2, 5=3+2 ... 10=5+5 */
+function oggettiNumero(n,svg){
+  const sopra = n<=3 ? n : Math.ceil(n/2), lato = Math.min(44, Math.floor(92/sopra));
+  const uno = `<svg viewBox="8 8 84 84" style="width:${lato}%" aria-hidden="true">${svg}</svg>`;
+  const riga = k=>`<div class="riga-ogg">${uno.repeat(k)}</div>`;
+  return `<div class="ogg-num${n>sopra?" due":""}">${riga(sopra)}${n>sopra?riga(n-sopra):""}</div>`;
+}
+function giocoNumeri(){
+  const c=S.numeri, quanti=Math.max(2,Math.min(5,+c.quanti)), max=Math.max(quanti,Math.min(10,+c.max)), conOgg=c.aspetto==="oggetti";
+  const scritto = c.scritto || !S.global.voce || !+S.global.volume || !("speechSynthesis" in window);
+  schermo(`<div class="fam"><div class="titolo-fam ripeti"></div><div class="fila-num"></div></div>`);
+  const fila=$(".fila-num"), tit=$(".titolo-fam");
+  /* prova tutte le disposizioni e tiene quella con le carte più grandi */
+  ridimensiona=()=>{
+    const alt = conOgg ? 1.5 : 1, gap=Math.min(innerWidth,innerHeight)*0.035;
+    let lato=0, cols=1;
+    for(let k=1;k<=quanti;k++){
+      const r=Math.ceil(quanti/k), w=Math.min((innerWidth*0.94-gap*(k-1))/k, (innerHeight*0.8-gap*(r-1))/(r*alt));
+      if(w>lato+1){ lato=w; cols=k; }
+    }
+    lato=Math.floor(lato);
+    fila.style.setProperty("--c", lato+"px"); fila.style.gap=gap+"px";
+    fila.style.width=Math.ceil(lato*cols+gap*(cols-1)+2)+"px";
+  };
+  ridimensiona();
+  let giusto=0, prec=0, errori=0, t0=0;
+  const chiedi=()=>parla(`Trova ${PAROLE_NUM[giusto]}!`, "num"+giusto);
+  tocca(tit,()=>{ if(!bloccato) chiedi(); });
+  function prova(){
+    bloccato=true; errori=0; fila.innerHTML="";
+    const numeri=shuffle(Array.from({length:max},(_,i)=>i+1)).slice(0,quanti);
+    do{ giusto=pick(numeri); } while(giusto===prec);
+    prec=giusto;
+    tit.innerHTML = scritto ? `Trova ${giusto===1||giusto===8?"l'":"il "}${giusto}!` : `${ICO_ASCOLTA}<span>Ascolta e trova il numero</span>`;
+    const figure=shuffle(OGG_NUM), carte=[];
+    numeri.forEach((n,i)=>{
+      const d=document.createElement("div");
+      d.className="fig num nuova"+(conOgg?" con-ogg":""); d.dataset.n=n; d.style.animationDelay=(i*0.25)+"s";
+      d.innerHTML=`<div class="cifra">${n}</div>${conOgg?oggettiNumero(n,figure[i]):""}`;
+      d.addEventListener("animationend",ev=>{ if(ev.animationName==="entra"){ d.classList.remove("nuova"); d.style.animationDelay=""; } });
+      fila.appendChild(d); carte.push(d);
+      tocca(d,()=>{
+        if(bloccato) return;
+        if(n===giusto){
+          bloccato=true; d.classList.remove("aiuto"); d.classList.add("presa"); suono("pop");
+          logga("Numeri", `trova ${giusto} tra ${numeri.slice().sort((a,b)=>a-b).join(" ")} · ${conOgg?"con oggetti":"solo numero"}`, errori===0, performance.now()-t0);
+          dopo(300,()=>festeggia(prova));
+        } else { errori++; aiuta([carte[numeri.indexOf(giusto)]]); chiedi(); }
+      });
+    });
+    dopo(quanti*250+500,()=>{ bloccato=false; t0=performance.now(); chiedi(); });
+  }
+  prova();
+}
+
 /* ---------- PANNELLO ADULTI ---------- */
 const CAMPI = [
   ["Generale",[
@@ -630,6 +707,12 @@ const CAMPI = [
     ["famiglie.trova","Quante carte della famiglia trovare","range",1,3,1],
     ["famiglie.parole","Mostra la parola sotto la figura","check"],
     ["famiglie.versi","Rumore? e Animale?: dopo il sì giusto dice il verso (miao, muuu, brum brum...)","check"]
+  ]],
+  ["Numeri",[
+    ["numeri.quanti","Quanti numeri mostrare","range",2,5,1],
+    ["numeri.max","Numero più alto","range",3,10,1],
+    ["numeri.aspetto","Cosa si vede","select",[["oggetti","Numero con gli oggetti sotto (2 mele, 3 arance...)"],["numero","Solo il numero"]]],
+    ["numeri.scritto","Mostra in alto anche il numero da trovare","check"]
   ]]
 ];
 const leggi = p=>{ const [a,b]=p.split("."); return S[a][b]; };
