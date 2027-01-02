@@ -23,11 +23,13 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 
 /* home */
 .home{position:fixed;inset:0;display:flex;align-items:center;align-content:center;justify-content:center;gap:4vmin;flex-wrap:wrap;padding:4vmin}
-.gioco-btn{width:min(20.5vw,40vh);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
-.gioco-btn .ico{font-size:min(10vw,18vh);line-height:1;height:min(11vw,20vh);display:flex;align-items:center}
+.gioco-btn{--g:min(20.5vw,27vh);width:var(--g);aspect-ratio:1;background:#1f2a44;border:1vmin solid #ffd400;border-radius:5vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--g)*.07)}
+.gioco-btn .ico{font-size:calc(var(--g)*.46);line-height:1;height:calc(var(--g)*.5);display:flex;align-items:center}
 .gioco-btn .ico svg{height:100%;width:auto}
-.gioco-btn .nome{font-size:min(3.5vw,5.6vh);font-weight:800;letter-spacing:.02em}
-@media (max-aspect-ratio:1/1.15){.home{display:grid;grid-template-columns:repeat(2,auto);place-content:center;gap:3vmin}.gioco-btn{width:min(42vw,20.5vh)}.gioco-btn .ico{font-size:min(18vw,9vh);height:min(20vw,10vh)}.gioco-btn .nome{font-size:min(6vw,3vh)}}
+.gioco-btn .nome{font-size:calc(var(--g)*.168);font-weight:800;letter-spacing:.02em}
+@media (min-aspect-ratio:17/10){.gioco-btn{--g:min(16vw,38vh)}}
+@media (max-aspect-ratio:1/1.15){.home{display:grid;grid-template-columns:repeat(3,auto);place-content:center;gap:3vmin}.gioco-btn{--g:min(28vw,28vh)}}
+@media (max-aspect-ratio:3/5){.home{grid-template-columns:repeat(2,auto)}.gioco-btn{--g:min(42vw,16.5vh)}}
 
 /* aiuto e festa */
 .aiuto{animation:aiuto 1s ease-in-out 3!important}
@@ -101,6 +103,42 @@ html,body{height:100%;overflow:hidden;background:#0d0f14;color:#fff;font-family:
 .ripeti{display:flex;align-items:center;gap:2vmin}
 .ripeti svg{height:1.5em;width:auto}
 
+/* SOMME: La Cava dei Cubi */
+.cava{position:fixed;inset:0;display:grid;grid-template-columns:29% 1fr;gap:2vmin;padding:2.5vmin;background:linear-gradient(#2b1a5a 0 34%,#452a7d 34% 62%,#6a3d98 62%);overflow:hidden}
+.luna{position:absolute;right:5vw;top:4vh;width:9vmin;height:9vmin;background:#ffe9a8;box-shadow:inset -2vmin -2vmin 0 #f4cf6d}
+.colline{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#0f8f8f 0 16%,#0b6e75 16% 55%,#085058 55%);clip-path:polygon(0 30%,10% 30%,10% 0,26% 0,26% 30%,42% 30%,42% 50%,60% 50%,60% 20%,78% 20%,78% 40%,90% 40%,90% 10%,100% 10%,100% 100%,0 100%)}
+.cantiere{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.5vmin;min-height:0;padding-top:64px}
+.opera{flex:0 1 auto;width:100%;min-height:0;display:flex;justify-content:center}
+.opera svg{width:100%;max-height:100%}
+.tacche{display:flex;gap:1vmin;flex-wrap:wrap;justify-content:center}
+.tacche i{width:4vmin;height:4vmin;background:#0005;border:.5vmin solid #fff8}
+.tacche i.si{background:#ffd166;border-color:#fff}
+.minatore{height:17vh;flex:none}.minatore svg{height:100%;width:auto}
+.cade{animation:cade .5s ease-in both}
+@keyframes cade{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.banco{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:2vmin}
+.conto{flex:1;min-height:0;background:#fff;color:#111;border:1.2vmin solid #ffd166;box-shadow:inset 0 0 0 .8vmin #c98a1b;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.riga-conto{display:flex;align-items:center;gap:calc(var(--f)*.2);font:700 var(--f)/1 Arial,Helvetica,sans-serif}
+.ca{color:#1d5fd1}.cb{color:#c25500}
+.incognita{min-width:1.15em;text-align:center;background:#e5e7eb;border:.6vmin dashed #6b7280;padding:0 .1em}
+.incognita.risolta{background:#2ecc71;border:.6vmin solid #14803f}
+.cubi{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--f)*.3)}
+.cubi b{align-self:center;font:700 calc(var(--f)*.6)/1 Arial,sans-serif}
+.cubi svg{flex:none}
+.risposte{display:grid;justify-content:center}
+.risp,.avanti{background:#ffd166;color:#111;font-family:Arial,Helvetica,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:inset 1vmin 1vmin 0 #ffe9b0,inset -1vmin -1vmin 0 #c98a1b}
+.risp{width:var(--r);height:var(--r);font-size:calc(var(--r)*.52)}
+.risp.presa{background:#2ecc71;box-shadow:inset 1vmin 1vmin 0 #a7f3c8,inset -1vmin -1vmin 0 #14803f}
+.cava.vinto{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2vh}
+.cava.vinto>div:not(.luna):not(.colline){position:relative}
+.tit-premio{font-size:min(6.5vw,7vh);font-weight:800;color:#ffd166;text-align:center;padding:0 64px}
+.grande{flex:1;min-height:0;width:100%;display:flex;justify-content:center}.grande svg{height:100%;width:100%}
+.mensola{display:flex;gap:2vmin;background:#0006;padding:1.5vmin}
+.mensola div{width:min(12vw,12vh);border:.6vmin solid transparent}.mensola .ora{border-color:#ffd166}
+.mensola svg{display:block;width:100%}
+.avanti{font-size:min(7vw,6vh);padding:2vh 8vw}
+@media (max-aspect-ratio:1/1.15){.cava{grid-template-columns:1fr;grid-template-rows:27vh 1fr}.cantiere{flex-direction:row;padding-top:0;align-items:flex-end;justify-content:center;gap:3vw}.opera{width:auto;height:100%}.opera svg{height:100%;width:auto}.tacche{flex-direction:column-reverse;max-height:100%}.tacche i{width:3vmin;height:3vmin}.minatore{height:12vh}.luna{display:none}}
+
 /* pannello adulti */
 #pannello{position:fixed;inset:0;z-index:30;background:#f3f4f7;color:#15171c;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:text;-webkit-user-select:text;padding:18px 18px 60px;font-size:17px}
 #pannello h1{font-size:22px;margin-bottom:10px}
@@ -158,6 +196,7 @@ const ICO_FAM = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" c
 const FRECCIA_SU = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L90 50H66V94H34V50H10z" fill="#4ade80"/></svg>';
 const FRECCIA_GIU = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 94L10 50H34V6H66V50H90z" fill="#fb923c"/></svg>';
 const ICO_CONFRONTO = '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M32 8L58 42H43V92H21V42H6z" fill="#4ade80"/><path d="M88 92L62 58H77V8H99V58H114z" fill="#fb923c"/></svg>';
+const ICO_SOMME = '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M4 32h36v36H4z" fill="#3a86ff"/><path d="M4 32h36l-7 7H11v22l-7 7z" fill="#fff" opacity=".4"/><path d="M80 32h36v36H80z" fill="#fb8500"/><path d="M80 32h36l-7 7H87v22l-7 7z" fill="#fff" opacity=".4"/><path d="M56 36h8v10h10v8H64v10h-8V54H46v-8h10z" fill="#fff"/></svg>';
 const ICO_NUM = '<svg viewBox="0 0 120 100" aria-hidden="true"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="62" text-anchor="middle"><text x="22" y="72" fill="#ffd400">1</text><text x="60" y="72" fill="#60a5fa">2</text><text x="98" y="72" fill="#4ade80">3</text></g></svg>';
 const ICO_ASCOLTA = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40h14l22-17v54L28 60H14z" fill="#ffd400"/><path d="M60 36q10 14 0 28M71 26q18 24 0 48" stroke="#ffd400" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
 const ICO_ZAMPA = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffd400"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="24" cy="40" rx="9" ry="12"/><ellipse cx="42" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="77" cy="40" rx="9" ry="12"/></g></svg>';
@@ -169,7 +208,8 @@ const DEF = {
   intruso:{elementi:4, difficolta:"facile", categorie:Object.keys(CAT)},
   famiglie:{famiglie:["rossi","forme","cerchi","animali"], carte:4, trova:1, parole:true, versi:true},
   numeri:{quanti:3, max:5, aspetto:"oggetti", scritto:false},
-  confronto:{quanti:3, max:5, aspetto:"oggetti", chiedi:"entrambi"}
+  confronto:{quanti:3, max:5, aspetto:"oggetti", chiedi:"entrambi"},
+  somme:{max:"10", tipo:"facili", risposte:3, cubi:true, tappe:5}
 };
 
 /* ---------- impostazioni salvate sul dispositivo ---------- */
@@ -293,7 +333,8 @@ const GIOCHI = [
   {id:"rumore", nome:"Rumore?", ico:ICO_RUM_HOME, fn:()=>giocoRumore()},
   {id:"animale", nome:"Animale?", ico:ICO_ZAMPA, fn:()=>giocoAnimale()},
   {id:"numeri", nome:"Numeri", ico:ICO_NUM, fn:()=>giocoNumeri()},
-  {id:"confronto", nome:"Più alto?", ico:ICO_CONFRONTO, fn:()=>giocoConfronto()}
+  {id:"confronto", nome:"Più alto?", ico:ICO_CONFRONTO, fn:()=>giocoConfronto()},
+  {id:"somme", nome:"Somme", ico:ICO_SOMME, fn:()=>giocoSomme()}
 ];
 function home(){
   pulisci(); corrente=null;
@@ -703,6 +744,134 @@ function giocoCifre(g){
   prova();
 }
 
+/* ---------- GIOCO 9: SOMME, "La Cava dei Cubi" ---------- */
+/* mondo a cubetti originale: ogni lettera è un cubetto colorato, il punto è vuoto */
+const COLORI_CUBI = {r:"#ef476f",g:"#ffd166",b:"#3a86ff",v:"#06b88a",n:"#3d405b",w:"#f8f9fa",o:"#fb8500",p:"#9b5de5",m:"#9c6644",c:"#8ecae6"};
+const COSTRUZIONI = [
+  {n:"una casa",     g:["....rr....","...rrrr...","..rrrrrr..",".rrrrrrrr.","rrrrrrrrrr",".gggggggg.",".gccggccg.",".gccggccg.",".gggmmggg.",".gggmmggg."]},
+  {n:"una barca",    g:["....n.....","....nr....","....nrr...","....nrrr..","....nrrrr.","....n.....","mmmmmmmmmm",".mwmmwmmw.","..mmmmmm..","bbbbbbbbbb"]},
+  {n:"un razzo",     g:["....rr....","...rrrr...","...wwww...","...wccw...","...wccw...","...wwww...","..rwwwwr..",".rrwwwwrr.",".rr.oo.rr.","....gg...."]},
+  {n:"un fiore",     g:["...oooo...","..oooooo..","..ooggoo..","..ooggoo..","..oooooo..","...oooo...","....vv....",".vv.vv.vv.","..vvvvvv..","....vv...."]},
+  {n:"un robot",     g:["....gg....","....nn....","..cccccc..","..cncncc..","..cccccc..","....nn....",".bbbbbbbb.",".b.brrb.b.","...bbbb...","...n..n..."]},
+  {n:"un castello",  g:["p.p....p.p","ppp....ppp","ppp.rr.ppp","pcp.pp.pcp","pppppppppp","pppppppppp","pcppppppcp","ppppnnpppp","ppppnnpppp","ppppnnpppp"]}
+];
+const TALPA_CUBI = ["..gggggg..",".gggwwggg.","gggggggggg",".mmmmmmmm.",".mnnmmnnm.",".mmmrrmmm.",".mmmmmmmm.","mmmwwwwmmm",".mmwwwwmm.","..mm..mm.."];
+const cubo = (x,y,c)=>`<path d="M${x} ${y}h10v10h-10z" fill="${c}"/><path d="M${x} ${y}h10l-2 2h-6v6l-2 2z" fill="#fff" opacity=".38"/><path d="M${x+10} ${y+10}h-10l2-2h6v-6l2-2z" fill="#000" opacity=".25"/>`;
+/* disegna una griglia di cubetti; i primi "fatti" (dal basso) sono pieni, gli altri solo la sagoma; "nuovi" cadono dall'alto */
+function disegnaCubi(g,fatti=1e9,nuoviDa=1e9){
+  let i=0, h="";
+  for(let y=g.length-1;y>=0;y--) for(let x=0;x<g[y].length;x++){
+    const k=g[y][x]; if(k===".") continue;
+    if(i<fatti) h+= i>=nuoviDa ? `<g class="cade" style="animation-delay:${Math.min(i-nuoviDa,14)*0.05}s">${cubo(x*10,y*10,COLORI_CUBI[k])}</g>` : cubo(x*10,y*10,COLORI_CUBI[k]);
+    else h+=`<rect x="${x*10+.6}" y="${y*10+.6}" width="8.8" height="8.8" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".3" stroke-width=".7"/>`;
+    i++;
+  }
+  return `<svg viewBox="-1 -1 ${g[0].length*10+2} ${g.length*10+2}" aria-hidden="true">${h}</svg>`;
+}
+const contaCubi = g=>g.join("").replace(/\./g,"").length;
+/* un numero in cubetti: fino a 10 file da 5; oltre, torri da 10 più i cubetti sciolti */
+function numeroInCubi(n,torri,c){
+  let h="", w=0, alt=0;
+  if(!torri){
+    for(let i=0;i<n;i++) h+=cubo((i%5)*11,Math.floor(i/5)*11,c);
+    w=Math.min(n,5)*11-1; alt=Math.ceil(n/5)*11-1;
+  } else {
+    alt=100; const d=Math.floor(n/10), u=n%10;
+    for(let t=0;t<d;t++){ for(let i=0;i<10;i++) h+=cubo(t*13,i*10,c); }
+    w=d?d*13-3:0; if(u&&d) w+=6;
+    for(let i=0;i<u;i++) h+=cubo(w+Math.floor(i/5)*11,90-(i%5)*11,c);
+    if(u) w+=Math.ceil(u/5)*11-1;
+  }
+  return {w,alt,svg:`<svg viewBox="0 0 ${w} ${alt}" style="width:calc(var(--u)*${w/10});height:calc(var(--u)*${alt/10})" aria-hidden="true">${h}</svg>`};
+}
+function nuovaSomma(c,prec){
+  const max=+c.max;
+  for(let t=0;t<400;t++){
+    let a,b;
+    if(c.tipo==="decine" && max>=50){
+      const s=2+Math.floor(Math.random()*(max/10-1)); a=10*(1+Math.floor(Math.random()*(s-1))); b=s*10-a;
+    } else {
+      const s=2+Math.floor(Math.random()*(max-1)); a=1+Math.floor(Math.random()*(s-1)); b=s-a;
+      if(c.tipo!=="tutte" && max>10 && a%10+b%10>9) continue;
+    }
+    if(a+"+"+b!==prec) return [a,b];
+  }
+  return [1,1];
+}
+function risposteSomma(s,c){
+  const max=+c.max, n=Math.max(2,Math.min(4,+c.risposte)), dec=c.tipo==="decine"&&max>=50;
+  const vicini = dec ? [10,-10,20,-20,30,-30] : s>20 ? [1,-1,2,-2,10,-10] : [1,-1,2,-2,3,-3];
+  return shuffle([s, ...shuffle(vicini.map(d=>s+d).filter(x=>x>0 && x<=Math.max(max,5))).slice(0,n-1)]);
+}
+function leggiCantiere(){ try{ const k=JSON.parse(localStorage.getItem("cantiere")||"{}"); return {quale:(+k.quale||0)%COSTRUZIONI.length, passo:+k.passo||0, vinte:Array.isArray(k.vinte)?k.vinte:[]}; }catch(e){ return {quale:0,passo:0,vinte:[]}; } }
+const salvaCantiere = k=>localStorage.setItem("cantiere",JSON.stringify(k));
+
+function giocoSomme(){
+  const c=S.somme, tappe=Math.max(3,+c.tappe), conCubi=!!c.cubi;
+  const k=leggiCantiere(); if(k.passo>=tappe) k.passo=tappe-1;
+  let a=0,b=0,prec="",errori=0,t0=0;
+  function scena(){
+    schermo(`<div class="cava"><div class="luna"></div><div class="colline"></div>
+      <div class="cantiere"><div class="opera"></div><div class="tacche"></div><div class="minatore">${disegnaCubi(TALPA_CUBI)}</div></div>
+      <div class="banco"><div class="conto"></div><div class="risposte"></div></div></div>`);
+    tocca($(".conto"),()=>{ if(!bloccato) chiedi(); });
+  }
+  const chiedi=()=>parla(`Quanto fa ${a} più ${b}?`);
+  const quanti=p=>Math.round(contaCubi(COSTRUZIONI[k.quale].g)*p/tappe);
+  function opera(nuovo){
+    $(".opera").innerHTML=disegnaCubi(COSTRUZIONI[k.quale].g, quanti(k.passo), nuovo?quanti(k.passo-1):1e9);
+    $(".tacche").innerHTML=Array.from({length:tappe},(_,i)=>`<i class="${i<k.passo?"si":""}"></i>`).join("");
+  }
+  ridimensiona=()=>{
+    const banco=$(".banco"); if(!banco || !a) return;
+    const n=document.querySelectorAll(".risp").length, doppia=verticale()&&n===4, col=doppia?2:n;
+    const W=banco.clientWidth, H=banco.clientHeight, torri=a>10||b>10;
+    const A=numeroInCubi(a,torri,"#3a86ff"), B=numeroInCubi(b,torri,"#fb8500");
+    const cifre=String(a).length+String(b).length+2, f=Math.min(W*0.92/(cifre*0.58+2.6), H*(doppia?0.2:conCubi?0.25:0.42));
+    banco.style.setProperty("--f",f+"px");
+    banco.style.setProperty("--u",Math.min((W*0.86-f*1.2)/((A.w+B.w)/10), H*(doppia?0.22:0.3)/(Math.max(A.alt,B.alt)/10), H*0.12)+"px");
+    const g=Math.min(W,H)*0.035;
+    banco.style.setProperty("--r",Math.min((W-g*(col+1))/col, H*(doppia?0.23:conCubi?0.33:0.42))+"px");
+    $(".risposte").style.gridTemplateColumns=`repeat(${col},var(--r))`;
+    $(".risposte").style.gap=g+"px";
+    if(conCubi) $(".cubi").innerHTML=`${A.svg}<b>+</b>${B.svg}`;
+  };
+  function prova(){
+    bloccato=true; errori=0;
+    [a,b]=nuovaSomma(c,prec); prec=a+"+"+b;
+    const s=a+b, opz=risposteSomma(s,c);
+    $(".conto").innerHTML=`<div class="riga-conto"><span class="ca">${a}</span><span>+</span><span class="cb">${b}</span><span>=</span><span class="incognita">?</span></div>${conCubi?'<div class="cubi"></div>':""}`;
+    $(".risposte").innerHTML=opz.map(x=>`<div class="risp" data-n="${x}">${x}</div>`).join("");
+    ridimensiona(); opera(false);
+    const els=[...document.querySelectorAll(".risp")];
+    els.forEach((el,i)=>tocca(el,()=>{
+      if(bloccato) return;
+      if(opz[i]!==s){ errori++; aiuta([els[opz.indexOf(s)]]); chiedi(); return; }
+      bloccato=true; el.classList.remove("aiuto"); el.classList.add("presa"); suono("pop");
+      const inc=$(".incognita"); inc.textContent=s; inc.classList.add("risolta"); ridimensiona();
+      logga("Somme", `${a} + ${b} = ${s} · fino a ${c.max}${conCubi?" · con cubetti":""}`, errori===0, performance.now()-t0);
+      k.passo++; opera(true); const finita=k.passo>=tappe, quale=k.quale;
+      if(finita){ if(!k.vinte.includes(quale)) k.vinte.push(quale); k.quale=(quale+1)%COSTRUZIONI.length; k.passo=0; }
+      salvaCantiere(k);
+      parla(`${a} più ${b} fa ${s}!`);
+      dopo(2600,()=>festeggia(finita ? ()=>premio(quale) : prova));
+    }));
+    dopo(700,()=>{ bloccato=false; t0=performance.now(); chiedi(); });
+  }
+  function premio(quale){
+    bloccato=true; a=0;
+    schermo(`<div class="cava vinto"><div class="luna"></div><div class="colline"></div>
+      <div class="tit-premio">Hai costruito ${COSTRUZIONI[quale].n}!</div>
+      <div class="grande">${disegnaCubi(COSTRUZIONI[quale].g)}</div>
+      <div class="mensola">${COSTRUZIONI.map((o,i)=>`<div class="${i===quale?"ora":""}">${disegnaCubi(o.g, k.vinte.includes(i)?1e9:0)}</div>`).join("")}</div>
+      <div class="avanti">Avanti ▶</div></div>`);
+    suono("ok"); parla(`Hai costruito ${COSTRUZIONI[quale].n}!`);
+    tocca($(".avanti"),()=>{ if(bloccato) return; scena(); prova(); });
+    dopo(1500,()=>{ bloccato=false; });
+  }
+  scena(); prova();
+}
+
 /* ---------- PANNELLO ADULTI ---------- */
 const CAMPI = [
   ["Generale",[
@@ -747,6 +916,13 @@ const CAMPI = [
     ["confronto.max","I numeri arrivano fino a","range",3,10,1],
     ["confronto.chiedi","Cosa chiedere","select",[["entrambi","A volte il più alto, a volte il più basso"],["alto","Solo il più alto"],["basso","Solo il più basso"]]],
     ["confronto.aspetto","Cosa si vede","select",[["oggetti","Numero con gli oggetti sotto"],["numero","Solo il numero"]]]
+  ]],
+  ["Somme (La Cava dei Cubi)",[
+    ["somme.max","Risultato fino a","select",[["5","5"],["10","10"],["20","20"],["50","50"],["100","100"]]],
+    ["somme.tipo","Tipo di somme (dal 20 in su)","select",[["decine","Solo decine (20 + 30), da 50 in su"],["facili","Senza riporto (23 + 14)"],["tutte","Tutte, anche con il riporto (27 + 15)"]]],
+    ["somme.cubi","Mostra i cubetti da contare","check"],
+    ["somme.risposte","Risposte tra cui scegliere","range",2,4,1],
+    ["somme.tappe","Somme giuste per finire una costruzione","range",3,10,1]
   ]]
 ];
 const leggi = p=>{ const [a,b]=p.split("."); return S[a][b]; };

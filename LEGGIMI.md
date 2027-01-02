@@ -1,6 +1,6 @@
 # Giochi: istruzioni per genitori e terapista
 
-Otto giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
+Nove giochi in una sola pagina, `index.html`. Non serve internet, non ci sono account e tutto resta sul dispositivo.
 
 ## Aprire
 - **PC:** doppio clic su `index.html`, che si apre in Chrome o Edge.
@@ -18,6 +18,7 @@ Otto giochi in una sola pagina, `index.html`. Non serve internet, non ci sono ac
 | Animale? | Compare una figura grande; lui tocca "Sì" se è un animale, "No" se non lo è | Il verso dopo il sì giusto (muuu, beee, bau...) sì/no |
 | Numeri | La voce dice "Trova il due!"; lui tocca il numero giusto. Toccando la scritta in alto la voce ripete | Quanti numeri mostrare (2-5), numero più alto (3-10), solo il numero oppure il numero con gli oggetti sotto, numero da trovare scritto in alto sì/no |
 | Più alto? | La voce chiede a volte "Trova il numero più alto!", a volte "Trova il numero più basso!"; lui tocca il numero giusto. In alto una freccia verde in su o arancione in giù aiuta a capire la domanda | Quanti numeri mostrare (3-5), fino a che numero (3-10), cosa chiedere (tutti e due, solo il più alto, solo il più basso), solo il numero oppure il numero con gli oggetti sotto |
+| Somme | In un mondo a cubetti la voce chiede "Quanto fa 3 più 2?"; lui tocca il risultato. Ogni somma giusta aggiunge blocchi a una costruzione (casa, barca, razzo, fiore, robot, castello); quelle finite restano nella collezione | Risultato fino a 5, 10, 20, 50 o 100; solo decine, senza riporto o tutte; cubetti da contare sì/no; risposte tra cui scegliere (2-4); somme per finire una costruzione (3-10) |
 
 - **Risposta giusta:** stella, suono e la voce dice il complimento (modificabile, di base "Bravo Dario!"; se ci sono le registrazioni nella cartella `audio/`, si sente la voce registrata).
 - **Risposta sbagliata:** nessun suono negativo; la risposta giusta pulsa per tre volte e lui può riprovare.
